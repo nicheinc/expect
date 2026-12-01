@@ -146,7 +146,8 @@ func ErrorIsAll(expected ...error) ErrorCheck {
 // stub that the code under test calls from its own goroutine. In those places,
 // report the error with t.Errorf and return instead.
 //
-// See also Must0, Must2, and Must3 for working with functions of other coarity.
+// See also [Must0], [Must2], and [Must3] for working with functions of other
+// coarity.
 //
 //	bytes := expect.Must(io.ReadAll(reader))(t)
 func Must[V any](value V, err error) func(T) V {
@@ -159,8 +160,8 @@ func Must[V any](value V, err error) func(T) V {
 	}
 }
 
-// Must0 is similar to Must but for functions returning just an error, without a
-// value. Like Must, it must run on the test goroutine.
+// Must0 is similar to [Must] but for functions returning just an error, without
+// a value. Like [Must], it must run on the test goroutine.
 func Must0(err error) func(T) {
 	return func(t T) {
 		t.Helper()
@@ -170,8 +171,8 @@ func Must0(err error) func(T) {
 	}
 }
 
-// Must2 is similar to Must but for functions returning two values and an error.
-// Like Must, it must run on the test goroutine.
+// Must2 is similar to [Must] but for functions returning two values and an
+// error. Like [Must], it must run on the test goroutine.
 func Must2[V1 any, V2 any](value1 V1, value2 V2, err error) func(T) (V1, V2) {
 	return func(t T) (V1, V2) {
 		t.Helper()
@@ -182,8 +183,8 @@ func Must2[V1 any, V2 any](value1 V1, value2 V2, err error) func(T) (V1, V2) {
 	}
 }
 
-// Must3 is similar to Must but for functions returning three values and an
-// error. Like Must, it must run on the test goroutine.
+// Must3 is similar to [Must] but for functions returning three values and an
+// error. Like [Must], it must run on the test goroutine.
 func Must3[V1 any, V2 any, V3 any](value1 V1, value2 V2, value3 V3, err error) func(T) (V1, V2, V3) {
 	return func(t T) (V1, V2, V3) {
 		t.Helper()
