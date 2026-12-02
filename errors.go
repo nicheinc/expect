@@ -142,7 +142,7 @@ func ErrorIsAll(expected ...error) ErrorCheck {
 //
 // Must calls t.Fatalf, so it must run on the goroutine that runs the test. If
 // it runs on another goroutine, a failure stops only that goroutine. The test
-// keeps running. This can happen in an [net/http/httptest] handler, or in a
+// keeps running. This can happen in a [net/http/httptest] handler, or in a
 // stub that the code under test calls from its own goroutine. In those places,
 // report the error with t.Errorf and return instead.
 //
