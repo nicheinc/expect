@@ -140,11 +140,12 @@ func ErrorIsAll(expected ...error) ErrorCheck {
 // function return values can be passed to Must directly, without assigning them
 // to intermediate variables.
 //
-// Must calls t.Fatalf, so it must run on the goroutine that runs the test. If
-// it runs on another goroutine, a failure stops only that goroutine. The test
-// keeps running. This can happen in a [net/http/httptest] handler, or in a
-// stub that the code under test calls from its own goroutine. In those places,
-// report the error with t.Errorf and return instead.
+// Must calls t.Fatalf, so call it only from the goroutine that runs the test.
+// From another goroutine, such as a [net/http/httptest] handler or a stub that
+// the code under test calls from its own goroutine, the test still fails, but
+// only that goroutine stops. The test can then hang or fail with a misleading
+// error. If the goroutine outlives the test, the test binary panics. In those
+// places, report the error with t.Errorf and return instead.
 //
 // See also [Must0], [Must2], and [Must3] for working with functions of other
 // coarity.
@@ -161,7 +162,7 @@ func Must[V any](value V, err error) func(T) V {
 }
 
 // Must0 is similar to [Must] but for functions returning just an error, without
-// a value. Like [Must], it must run on the test goroutine.
+// a value. Like [Must], call it only from the test goroutine.
 func Must0(err error) func(T) {
 	return func(t T) {
 		t.Helper()
@@ -172,7 +173,7 @@ func Must0(err error) func(T) {
 }
 
 // Must2 is similar to [Must] but for functions returning two values and an
-// error. Like [Must], it must run on the test goroutine.
+// error. Like [Must], call it only from the test goroutine.
 func Must2[V1 any, V2 any](value1 V1, value2 V2, err error) func(T) (V1, V2) {
 	return func(t T) (V1, V2) {
 		t.Helper()
@@ -184,7 +185,7 @@ func Must2[V1 any, V2 any](value1 V1, value2 V2, err error) func(T) (V1, V2) {
 }
 
 // Must3 is similar to [Must] but for functions returning three values and an
-// error. Like [Must], it must run on the test goroutine.
+// error. Like [Must], call it only from the test goroutine.
 func Must3[V1 any, V2 any, V3 any](value1 V1, value2 V2, value3 V3, err error) func(T) (V1, V2, V3) {
 	return func(t T) (V1, V2, V3) {
 		t.Helper()
